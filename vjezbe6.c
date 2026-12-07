@@ -94,7 +94,7 @@ int readSingleBill(const char* fileName, BillPosition billHead) {
 		return ERROR_FILE;
 	}
 
-	/* Prvi red je datum u formatu YYYY-MM-DD, a svaki sljedeci je: naziv, kolicina, cijena */
+	
 	if (fgets(buffer, sizeof(buffer), fp) == NULL || sscanf(buffer, " %10s", date) != 1) {
 		fclose(fp);
 		return ERROR_GENERAL;
@@ -133,7 +133,7 @@ int insertBillSorted(BillPosition billHead, const char* date, BillPosition* crea
 	dummyHead->next = NULL;
 	newBill->articleHead = dummyHead;
 
-	/* YYYY-MM-DD format omogucuje kronolosko sortiranje preko strcmp */
+	
 	while (current->next != NULL && strcmp(current->next->date, newBill->date) < 0) {
 		current = current->next;
 	}
